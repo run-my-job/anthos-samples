@@ -18,7 +18,7 @@
 name: 'lint'
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: null
   pull_request:
     branches:
       - main
@@ -30,7 +30,7 @@ concurrency:
 jobs:
   lint:
     name: 'lint'
-    runs-on: 'ubuntu-latest'
+    runs-on: 'puzl-ubuntu-latest'
     steps:
       - uses: 'actions/checkout@v4'
       - id: variables
@@ -44,4 +44,5 @@ jobs:
             REGISTRY=$(grep "REGISTRY_URL := " $MAKEFILE | cut -d\  -f3)
             echo dev-tools=${REGISTRY}/${IMAGE}:${VERSION} >> "$GITHUB_OUTPUT"
           fi
-      - run: docker run --rm -v ${{ github.workspace }}:/workspace ${{ steps.variables.outputs.dev-tools }} /usr/local/bin/test_lint.sh
+      - run: docker run --rm -v ${{ github.workspace }}:/workspace ${{ 
+          steps.variables.outputs.dev-tools }} /usr/local/bin/test_lint.sh

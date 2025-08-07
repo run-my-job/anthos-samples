@@ -14,15 +14,10 @@
 
 ## TODO:: Post comment on correct ways to resolve the build errors
 name: "Continuous Integration - Main/Release"
-on:
-  push:
-    # run on pushes to main or release/*
-    branches:
-      - main
-      - release/*
+on: push
 jobs:
   static-code-tests:
-    runs-on: [self-hosted, runner-nov-22]
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: License Check
@@ -46,18 +41,13 @@ jobs:
             exit 1
           fi
   tf-validate:
-    runs-on: [self-hosted, runner-nov-22]
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         # list of directories in the repo that hosts Terraform samples
         # update this list as new terraform samples are added to the repo
-        tf-sample: [
-          'anthos-attached-clusters',
-          'anthos-bm-gcp-terraform',
-          'anthos-bm-openstack-terraform',
-          'anthos-multi-cloud/AWS',
-          'anthos-multi-cloud/Azure'
-        ]
+        tf-sample: ['anthos-attached-clusters', 'anthos-bm-gcp-terraform', 'anthos-bm-openstack-terraform',
+          'anthos-multi-cloud/AWS', 'anthos-multi-cloud/Azure']
     steps:
       - uses: actions/checkout@v4
       - name: Terraform Validate
@@ -71,7 +61,7 @@ jobs:
           terraform init -backend=false
           terraform validate -json .
   go-unit-tests:
-    runs-on: [self-hosted, runner-nov-22]
+    runs-on: puzl-ubuntu-latest
     needs: tf-validate
     strategy:
       matrix:
